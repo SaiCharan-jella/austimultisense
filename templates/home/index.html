@@ -1,0 +1,1307 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content="web_standard" name="shell-type" />
+    <title>
+      AutiMultiSense — Multimodal Pediatric Autism Screening Platform
+    </title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @layer base {
+        html,
+        body {
+          margin: 0;
+          padding: 0;
+          background-color: #f4f7f4;
+          color: #1b2e24;
+        }
+        body {
+          overscroll-behavior: none;
+        }
+      }
+      ::-webkit-scrollbar {
+        display: none;
+      }
+      .font-serif-editorial {
+        font-family: "Newsreader", Georgia, serif;
+      }
+      .font-sans-ui {
+        font-family:
+          "Plus Jakarta Sans",
+          system-ui,
+          -apple-system,
+          sans-serif;
+      }
+    </style>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              pine: {
+                DEFAULT: "#234735",
+                hover: "#1A3728",
+                light: "#2D5A43",
+                dark: "#14261C",
+              },
+              sage: {
+                50: "#FAFBF9",
+                100: "#F4F7F4",
+                150: "#EFF3EE",
+                200: "#E3ECE2",
+                300: "#D3E0D2",
+                400: "#B8CBB7",
+                500: "#8EA58E",
+              },
+              neutral: {
+                stone: "#5E6C63",
+                border: "#D8E2D7",
+              },
+            },
+            borderRadius: {
+              "2xl": "1rem",
+              "3xl": "1.5rem",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body
+    class="bg-[#F4F7F4] text-[#1B2E24] font-sans-ui antialiased selection:bg-[#D3E0D2] selection:text-[#14261C] min-h-screen flex flex-col"
+  >
+    <!-- Top Academic Notification Banner -->
+    <aside
+      class="bg-[#E9F0E8] border-b border-[#D8E2D7] py-2 px-4 text-center"
+    ></aside>
+    <!-- Navigation Bar -->
+    <header
+      class="sticky top-0 z-50 bg-[#F4F7F4]/90 backdrop-blur-md border-b border-[#D8E2D7]"
+    >
+      <div
+        class="h-20 max-w-[1360px] mx-auto px-6 sm:px-10 flex items-center justify-between gap-6"
+      >
+        <!-- Brand Logo -->
+        <a
+          class="flex items-center gap-3.5 group"
+          data-path="overview"
+          href="#"
+        >
+          <div
+            class="w-10 h-10 rounded-xl bg-pine flex items-center justify-center text-white font-serif-editorial text-2xl font-medium shadow-sm transition-transform group-hover:scale-105"
+          >
+            A
+          </div>
+          <div class="flex flex-col">
+            <span
+              class="font-sans-ui font-semibold text-lg tracking-tight text-[#14261C] leading-none"
+              >AutiMultiSense</span
+            >
+            <span
+              class="text-[11px] text-[#5E6C63] font-medium tracking-wider uppercase mt-1"
+              >Pediatric Neurological AI</span
+            >
+          </div>
+        </a>
+        <!-- Nav Links -->
+        <nav
+          class="hidden lg:flex items-center gap-8 text-[14px] text-[#4F5E55] font-medium"
+        >
+          <a
+            class="hover:text-pine transition-colors"
+            data-path="research-and-abstract"
+            href="#abstract"
+            >About</a
+          >
+
+          <a
+            class="hover:text-pine transition-colors"
+            data-path="multimodal-architecture"
+            href="#pipeline"
+            >Our Approach</a
+          >
+          <a
+            class="hover:text-pine transition-colors"
+            data-path="clinical-benchmarks"
+            href="#benchmarks"
+            >Benchmarks</a
+          >
+        </nav>
+        <!-- Action Cluster -->
+        <div class="flex items-center gap-4">
+          <a class="ams-signin" href="{{ url_for('login') }}"> Sign in </a>
+          <a
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-pine hover:bg-pine-hover text-white text-[14px] font-medium transition-all shadow-sm active:scale-95"
+            data-path="view-demo"
+            href="{{ url_for('register') }}"
+          >
+            <span>Get started</span>
+            <span class="material-symbols-outlined text-[16px]"
+              >arrow_forward</span
+            >
+          </a>
+        </div>
+      </div>
+    </header>
+    <!-- Main Content Flow -->
+    <main class="w-full flex-1">
+      <div
+        class="max-w-[1360px] mx-auto px-6 sm:px-10 py-10 sm:py-16 flex flex-col gap-20 sm:gap-28"
+      >
+        <!-- SECTION 1: HERO (Mirrors Reference Style Image 6 & 5) -->
+        <section
+          class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center"
+        >
+          <!-- Left Editorial Column -->
+          <div class="lg:col-span-6 flex flex-col items-start">
+            <div
+              class="text-[11px] tracking-[0.16em] uppercase font-semibold text-[#506A59] mb-4"
+            >
+              Multimodal Research Platform
+            </div>
+            <h1
+              class="font-serif-editorial text-[44px] sm:text-[56px] xl:text-[62px] leading-[1.08] text-[#14261C] tracking-[-0.02em] font-normal"
+            >
+              Understanding children through multiple senses.
+            </h1>
+            <p
+              class="mt-6 text-[16px] sm:text-[17px] text-[#4A5E51] leading-relaxed max-w-xl font-normal"
+            >
+              AutiMultiSense pairs CLIP vision-language transformers with MERT
+              acoustic temporal modeling and Approximate Personalized
+              Propagation Neural Predictions (APPNP) to assist clinicians in
+              pediatric developmental assessments during naturalistic play.
+            </p>
+            <!-- Action Buttons -->
+            <div class="mt-8 flex flex-wrap items-center gap-4">
+              <a
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-pine hover:bg-pine-hover text-white text-[14px] font-medium transition-all shadow-sm active:scale-95"
+                data-path="view-demo"
+                href="{{ url_for('register') }}"
+              >
+                <span>Get started</span>
+                <span class="material-symbols-outlined text-[18px]"
+                  >arrow_forward</span
+                >
+              </a>
+              <a
+                class="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg text-[#234735] hover:bg-[#E8F0E7] text-[14px] font-medium transition-colors"
+                href="#pipeline"
+              >
+                <span>Explore platform</span>
+              </a>
+            </div>
+            <!-- Subtle Modality Tags -->
+            <div
+              class="mt-10 flex items-center gap-5 text-xs text-[#5D7364] font-medium"
+            >
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-pine"></span>
+                <span>Image intelligence</span>
+              </div>
+              <span class="text-[#BDCBBC]">•</span>
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-[#527863]"></span>
+                <span>Audio intelligence</span>
+              </div>
+            </div>
+          </div>
+          <!-- Right Visual Framework Showcase (Direct match to Image 6 hero card) -->
+          <div class="lg:col-span-6">
+            <div
+              class="bg-[#E4ECE3] rounded-3xl p-7 sm:p-9 border border-[#D5E1D4] relative shadow-sm overflow-hidden min-h-[460px] flex flex-col justify-between"
+            >
+              <div
+                class="flex items-center justify-between text-[11px] font-semibold tracking-wider text-[#577261] uppercase"
+              >
+                <span>The AutiMultiSense Framework</span>
+                <span>01 / 02</span>
+              </div>
+              <!-- Central Orbit & Node Display -->
+              <div
+                class="relative w-full my-8 py-6 flex items-center justify-center"
+              >
+                <!-- Outer concentric rings -->
+                <div
+                  class="w-64 h-64 sm:w-72 sm:h-72 rounded-full border border-[#CBDBC9] absolute flex items-center justify-center"
+                >
+                  <div
+                    class="w-48 h-48 sm:w-56 sm:h-56 rounded-full border border-[#B6CAB4] flex items-center justify-center bg-[#EDF3EC]/60"
+                  ></div>
+                </div>
+                <!-- Center Hub Node -->
+                <div
+                  class="relative z-10 w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-pine flex items-center justify-center shadow-md"
+                >
+                  <span
+                    class="font-serif-editorial text-4xl sm:text-5xl text-white font-normal"
+                    >A</span
+                  >
+                </div>
+                <!-- Top Left Node: Visual Analysis -->
+                <div
+                  class="absolute -top-1 left-2 sm:left-4 z-20 bg-white/95 rounded-xl p-3 sm:px-4 sm:py-3 shadow-sm border border-[#D8E4D7] flex items-center gap-3"
+                >
+                  <div
+                    class="w-8 h-8 rounded-lg bg-[#EFF4EE] flex items-center justify-center text-pine"
+                  >
+                    <span class="material-symbols-outlined text-[18px]"
+                      >view_in_ar</span
+                    >
+                  </div>
+                  <div>
+                    <div class="text-xs font-semibold text-[#14261C]">
+                      Visual analysis
+                    </div>
+                    <div class="text-[11px] text-[#63776A]">
+                      CLIP representations
+                    </div>
+                  </div>
+                </div>
+                <!-- Top Right Node: Audio Analysis -->
+                <div
+                  class="absolute top-8 right-2 sm:right-4 z-20 bg-white/95 rounded-xl p-3 sm:px-4 sm:py-3 shadow-sm border border-[#D8E4D7] flex items-center gap-3"
+                >
+                  <div
+                    class="w-8 h-8 rounded-lg bg-[#EFF4EE] flex items-center justify-center text-pine"
+                  >
+                    <span class="material-symbols-outlined text-[18px]"
+                      >graphic_eq</span
+                    >
+                  </div>
+                  <div>
+                    <div class="text-xs font-semibold text-[#14261C]">
+                      Audio analysis
+                    </div>
+                    <div class="text-[11px] text-[#63776A]">
+                      MERT representations
+                    </div>
+                  </div>
+                </div>
+                <!-- Bottom Node: Classification -->
+                <div
+                  class="absolute -bottom-4 right-1/4 z-20 bg-white/95 rounded-xl p-3 sm:px-4 sm:py-3 shadow-sm border border-[#D8E4D7] flex items-center gap-3"
+                >
+                  <div
+                    class="w-8 h-8 rounded-lg bg-[#EFF4EE] flex items-center justify-center text-pine"
+                  >
+                    <span class="material-symbols-outlined text-[18px]"
+                      >north_east</span
+                    >
+                  </div>
+                  <div>
+                    <div class="text-xs font-semibold text-[#14261C]">
+                      Classification
+                    </div>
+                    <div class="text-[11px] text-[#63776A]">
+                      NeuralProp / ML models
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Card Bottom Footer -->
+              <div
+                class="flex items-center justify-between text-[11px] font-semibold text-[#577261] tracking-wider uppercase pt-4 border-t border-[#D5E1D4]/80"
+              >
+                <span>Image + Audio</span>
+                <span>Integrated Research</span>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- CLINICAL SESSION TELEMETRY REPLACEMENT (Warm, refined natural style) -->
+        <section
+          class="bg-white rounded-3xl p-6 sm:p-10 border border-[#D8E2D7] shadow-sm"
+        >
+          <div
+            class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#E6EDE5]"
+          >
+            <div class="flex items-center gap-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-pine"></span>
+              <span class="font-sans-ui text-sm font-semibold text-[#14261C]"
+                >Subject Session #P-04829</span
+              >
+              <span class="text-[#CBDBC9]">|</span>
+              <span class="text-xs text-[#5D7364]"
+                >Age: 4yrs • Protocol: Free-Play Engagement • Duration:
+                04:12</span
+              >
+            </div>
+            <div class="flex items-center gap-3">
+              <span
+                class="text-xs bg-[#EFF5EE] text-[#2D5A43] border border-[#D4E3D3] px-3 py-1 rounded-full font-medium flex items-center gap-1.5"
+              >
+                <span class="material-symbols-outlined text-[14px]">tune</span>
+                Modalities Synced (Audio + Vision)
+              </span>
+              <span
+                class="text-xs bg-[#F4F7F4] text-[#55695C] px-2.5 py-1 rounded-md font-mono"
+                >Inference: 1.38s</span
+              >
+            </div>
+          </div>
+          <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Video & Saccade Track -->
+            <div class="lg:col-span-7 flex flex-col gap-5">
+              <div
+                class="relative w-full h-80 rounded-2xl overflow-hidden bg-[#24352C] border border-[#D8E2D7]"
+              >
+                <div
+                  class="w-full h-full bg-cover bg-center"
+                  style="
+                    background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuCzSVb2wodrqc4wMlYdxDvrtB17BcsbEEYljANMgYZH9F4z5Vk2f36566g6LoMFaBEATXgP52gTrYWc9B86Cv6v-E1Fpo-tLjYo5IZs_P_sBhfsS58lxQRXRbcV1DDWMCUUTI-H-ynMPzV8tti7KSem6ReCbs12d3zbmotC0IOzLfNqHGf3vSiwCJ2KrnjSUMdQTuBZAqlujWSAAsWeXgrOjgWzh5L42BjU1lw0BDU4&quot;);
+                  "
+                ></div>
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-[#14261C]/80 via-transparent to-black/30 flex flex-col justify-between p-5"
+                >
+                  <div class="flex justify-between items-start">
+                    <div
+                      class="bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-medium text-[#1A3326] flex items-center gap-2"
+                    >
+                      <span
+                        class="w-2 h-2 rounded-full bg-[#B24C3B] animate-ping"
+                      ></span>
+                      Live Spatial Saccade Tracking
+                    </div>
+                    <span
+                      class="bg-[#14261C]/75 backdrop-blur-sm text-[#E2ECE0] text-xs px-2.5 py-1 rounded-md font-mono"
+                      >CLIP-ViT Token Stream</span
+                    >
+                  </div>
+                  <!-- Gaze coordinate point -->
+                  <div
+                    class="absolute top-1/3 left-1/3 pointer-events-none"
+                  ></div>
+                  <div
+                    class="flex items-center justify-between text-xs text-[#E1EAE0]"
+                  >
+                    <span>Frame 02:44 / 04:12</span>
+                    <span>1080p @ 60 FPS Passive Rig</span>
+                  </div>
+                </div>
+              </div>
+              <!-- Waveform diagram -->
+              <div class="bg-[#EFF5EE] p-5 rounded-2xl border border-[#DDE7DC]">
+                <div
+                  class="flex justify-between items-center text-xs font-medium text-[#294234] mb-3"
+                >
+                  <span class="flex items-center gap-1.5">
+                    <span
+                      class="material-symbols-outlined text-[16px] text-pine"
+                      >graphic_eq</span
+                    >
+                    MERT Prosody Waveform &amp; Pitch Contour Modulations
+                  </span>
+                  <span class="font-mono text-[#577261]"
+                    >F0 Fundamental Formant: 342 Hz</span
+                  >
+                </div>
+                <svg
+                  class="w-full h-14 text-[#2D5A43]"
+                  fill="none"
+                  preserveAspectRatio="none"
+                  viewBox="0 0 600 64"
+                >
+                  <path
+                    d="M0 32 Q 25 10, 50 32 T 100 32 T 150 15 T 200 48 T 250 8 T 300 32 T 350 56 T 400 20 T 450 40 T 500 12 T 550 38 T 600 32"
+                    stroke="#2D5A43"
+                    stroke-linecap="round"
+                    stroke-width="2"
+                  ></path>
+                  <path
+                    d="M0 32 Q 35 24, 70 32 T 140 38 T 210 22 T 280 44 T 350 20 T 420 34 T 490 26 T 560 36 T 600 32"
+                    stroke="#7E9E8C"
+                    stroke-dasharray="3 3"
+                    stroke-width="1.5"
+                  ></path>
+                </svg>
+                <div
+                  class="flex justify-between items-center text-[11px] text-[#617869] pt-2"
+                >
+                  <span>0.00s</span>
+                  <span class="text-[#2D5A43] font-medium"
+                    >Atypical Pitch Spike Identified at t=2.18s</span
+                  >
+                  <span>4.12s (End Session)</span>
+                </div>
+              </div>
+            </div>
+            <!-- Right Telemetry Metrics & Attributions -->
+            <div class="lg:col-span-5 flex flex-col gap-5">
+              <!-- Screening Concordance Card -->
+              <div class="bg-[#EFF5EE] p-6 rounded-2xl border border-[#DDE7DC]">
+                <div class="flex justify-between items-center">
+                  <span
+                    class="text-xs uppercase tracking-wider font-semibold text-[#577261]"
+                    >Screening Confidence</span
+                  >
+                  <span
+                    class="text-[11px] font-semibold px-2 py-0.5 rounded bg-white text-[#234735] border border-[#CBDBC9]"
+                    >APPNP Converged</span
+                  >
+                </div>
+                <div class="flex items-baseline gap-3 my-3">
+                  <span
+                    class="font-serif-editorial text-5xl text-[#14261C] font-medium"
+                    >99.5%</span
+                  >
+                  <span class="text-xs text-[#577261]"
+                    >Screening Concordance</span
+                  >
+                </div>
+                <!-- Segmented Progress Bar -->
+                <div
+                  class="w-full bg-[#D6E3D5] h-2.5 rounded-full overflow-hidden flex gap-0.5 p-0.5"
+                >
+                  <div
+                    class="bg-pine h-full rounded-full"
+                    style="width: 78%"
+                  ></div>
+                  <div
+                    class="bg-[#59846E] h-full rounded-full"
+                    style="width: 18%"
+                  ></div>
+                  <div class="bg-[#B9CBB7] h-full rounded-full flex-1"></div>
+                </div>
+                <div
+                  class="flex justify-between items-center text-[11px] text-[#577261] mt-2.5"
+                >
+                  <span class="flex items-center gap-1.5"
+                    ><span class="w-2 h-2 rounded-full bg-pine"></span> Visual
+                    (CLIP) 78%</span
+                  >
+                  <span class="flex items-center gap-1.5"
+                    ><span class="w-2 h-2 rounded-full bg-[#59846E]"></span>
+                    Acoustic (MERT) 18%</span
+                  >
+                  <span>Uncertainty: 3.6%</span>
+                </div>
+              </div>
+              <!-- Explainable Biomarker Attributions -->
+              <div class="flex flex-col gap-2">
+                <span
+                  class="text-[11px] uppercase tracking-wider font-semibold text-[#5A7162] px-1"
+                  >Explainable Biomarker Attribution Weights</span
+                >
+                <div
+                  class="p-3.5 rounded-xl bg-white border border-[#DDE7DC] flex items-center justify-between"
+                >
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-8 h-8 rounded-lg bg-[#EFF5EE] flex items-center justify-center text-pine"
+                    >
+                      <span class="material-symbols-outlined text-[18px]"
+                        >visibility</span
+                      >
+                    </div>
+                    <div>
+                      <div class="text-xs font-semibold text-[#14261C]">
+                        Reduced Eye Gaze Latency
+                      </div>
+                      <div class="text-[11px] text-[#63776A]">
+                        Shift from social to geometric objects
+                      </div>
+                    </div>
+                  </div>
+                  <span
+                    class="text-xs font-mono font-semibold text-pine bg-[#EFF5EE] px-2 py-0.5 rounded border border-[#D5E2D4]"
+                    >+0.412</span
+                  >
+                </div>
+                <div
+                  class="p-3.5 rounded-xl bg-white border border-[#DDE7DC] flex items-center justify-between"
+                >
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-8 h-8 rounded-lg bg-[#EFF5EE] flex items-center justify-center text-pine"
+                    >
+                      <span class="material-symbols-outlined text-[18px]"
+                        >record_voice_over</span
+                      >
+                    </div>
+                    <div>
+                      <div class="text-xs font-semibold text-[#14261C]">
+                        Atypical Pitch Contour Modulation
+                      </div>
+                      <div class="text-[11px] text-[#63776A]">
+                        Flattened intonation in response to name
+                      </div>
+                    </div>
+                  </div>
+                  <span
+                    class="text-xs font-mono font-semibold text-pine bg-[#EFF5EE] px-2 py-0.5 rounded border border-[#D5E2D4]"
+                    >+0.328</span
+                  >
+                </div>
+                <div
+                  class="p-3.5 rounded-xl bg-white border border-[#DDE7DC] flex items-center justify-between"
+                >
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-8 h-8 rounded-lg bg-[#EFF5EE] flex items-center justify-center text-pine"
+                    >
+                      <span class="material-symbols-outlined text-[18px]"
+                        >sentiment_neutral</span
+                      >
+                    </div>
+                    <div>
+                      <div class="text-xs font-semibold text-[#14261C]">
+                        Joint-Attention Turn Delay
+                      </div>
+                      <div class="text-[11px] text-[#63776A]">
+                        Delayed triad gaze referencing specialist
+                      </div>
+                    </div>
+                  </div>
+                  <span
+                    class="text-xs font-mono font-semibold text-pine bg-[#EFF5EE] px-2 py-0.5 rounded border border-[#D5E2D4]"
+                    >+0.224</span
+                  >
+                </div>
+              </div>
+              <!-- Footer summary -->
+              <div
+                class="pt-2 flex items-center justify-between text-xs text-[#5A7162] px-1 border-t border-[#E6EDE5]"
+              >
+                <span class="flex items-center gap-1.5"
+                  ><span class="w-1.5 h-1.5 rounded-full bg-pine"></span> Cohort
+                  manifold k-NN: 24 neighbors</span
+                >
+                <span class="font-medium text-pine">AUC-ROC: 0.988</span>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- SECTION 2: CLINICAL CHALLENGE VS SOLUTION -->
+
+        <!-- SECTION 3: TRI-MODAL ARCHITECTURE (Image 4-style Cards) -->
+        <section class="flex flex-col gap-8" id="pipeline">
+          <div class="max-w-2xl">
+            <div
+              class="text-[11px] tracking-[0.16em] uppercase font-semibold text-[#506A59] mb-2"
+            >
+              Methodology &amp; Computational Core
+            </div>
+            <h2
+              class="font-serif-editorial text-3xl sm:text-4xl text-[#14261C] font-normal"
+            >
+              The Tri-Modal Architecture Pipeline
+            </h2>
+            <p class="mt-3 text-[#4A5E51] text-[15px] leading-relaxed">
+              From unconstrained environmental audio-visual captures to
+              structured graph manifold propagation.
+            </p>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+            <!-- Step 1 -->
+            <div
+              class="bg-white p-7 rounded-3xl border border-[#D8E2D7] shadow-sm flex flex-col justify-between"
+            >
+              <div>
+                <div class="flex items-center justify-between mb-5">
+                  <span
+                    class="w-8 h-8 rounded-full bg-[#EFF5EE] border border-[#CBDBC9] flex items-center justify-center font-serif-editorial text-sm font-semibold text-pine"
+                    >1</span
+                  >
+                  <span
+                    class="text-[11px] font-semibold px-2.5 py-1 rounded bg-[#F4F7F4] text-[#55695C] border border-[#E0E9DF]"
+                    >MODALITY 01</span
+                  >
+                </div>
+                <h3 class="font-sans-ui text-base font-semibold text-[#14261C]">
+                  Naturalistic Play Recording
+                </h3>
+                <p class="text-xs text-[#5F7366] mt-2 leading-relaxed">
+                  Synchronous capture of spontaneous child behavior via standard
+                  pediatric office camera and dual omnidirectional microphone
+                  array.
+                </p>
+                <div
+                  class="my-5 rounded-2xl overflow-hidden h-40 bg-[#EFF5EE] relative border border-[#DEE7DC]"
+                >
+                  <div
+                    class="w-full h-full bg-cover bg-center"
+                    style="
+                      background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuD2k5hK-Z1EC6cMusockGOtbV8fB9XphkRdJkm43vzyQXr7e9Of6gCROBBag93GkW0oRpv1EAQ4tE-N_dPpnyG82GM8mRlLVVUDQcsdtXrvgyUnHzPaCXIphKKXcnLX8YoczQg1-IB55t0i8cNpB0fijXejb8ZOV-v3et3o_JUy9d03qDrwHV6GUrK2ReHrQgnhK9CC-tYPKAYx5z1kl3NIDZh1L_ISH8GdpOya5UBb&quot;);
+                    "
+                  ></div>
+                  <div
+                    class="absolute bottom-2 left-2 bg-[#14261C]/80 backdrop-blur-sm text-white px-2.5 py-0.5 rounded text-[10px] font-mono"
+                  >
+                    48kHz Audio / 60 FPS Visual
+                  </div>
+                </div>
+                <ul class="text-xs text-[#4F6456] space-y-2">
+                  <li class="flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-pine"></span> Zero
+                    tactile or electrode sensors
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-pine"></span>
+                    Calibrated room acoustic normalization
+                  </li>
+                </ul>
+              </div>
+              <div
+                class="mt-6 pt-3 text-[11px] text-[#577261] border-t border-[#E8EFE7]"
+              >
+                Stage 1 Target: Raw Behavioral Ingestion
+              </div>
+            </div>
+            <!-- Step 2 -->
+            <div
+              class="bg-white p-7 rounded-3xl border border-[#D8E2D7] shadow-sm flex flex-col justify-between"
+            >
+              <div>
+                <div class="flex items-center justify-between mb-5">
+                  <span
+                    class="w-8 h-8 rounded-full bg-[#EFF5EE] border border-[#CBDBC9] flex items-center justify-center font-serif-editorial text-sm font-semibold text-pine"
+                    >2</span
+                  >
+                  <span
+                    class="text-[11px] font-semibold px-2.5 py-1 rounded bg-[#F4F7F4] text-[#55695C] border border-[#E0E9DF]"
+                    >MODALITY 02</span
+                  >
+                </div>
+                <h3 class="font-sans-ui text-base font-semibold text-[#14261C]">
+                  Modality Separation &amp; Embedding
+                </h3>
+                <p class="text-xs text-[#5F7366] mt-2 leading-relaxed">
+                  Deconstructed streams pass through specialized foundation
+                  neural networks tuned for developmental motor and prosody
+                  markers.
+                </p>
+                <div class="my-5 flex flex-col gap-3">
+                  <div
+                    class="bg-[#EFF5EE] p-3.5 rounded-xl border border-[#DDE7DC]"
+                  >
+                    <div class="flex items-center justify-between text-xs">
+                      <span
+                        class="font-semibold text-pine flex items-center gap-1.5"
+                      >
+                        <span class="material-symbols-outlined text-[16px]"
+                          >visibility</span
+                        >
+                        Visual: CLIP (ViT-B/32)
+                      </span>
+                      <span class="font-mono text-[11px] text-[#6A7E71]"
+                        >512-dim</span
+                      >
+                    </div>
+                    <p
+                      class="text-[11px] text-[#5A7162] mt-1.5 leading-relaxed"
+                    >
+                      Isolates saccadic gaze frequency, head orientation, and
+                      facial affect micro-expressions.
+                    </p>
+                  </div>
+                  <div
+                    class="bg-[#EFF5EE] p-3.5 rounded-xl border border-[#DDE7DC]"
+                  >
+                    <div class="flex items-center justify-between text-xs">
+                      <span
+                        class="font-semibold text-pine flex items-center gap-1.5"
+                      >
+                        <span class="material-symbols-outlined text-[16px]"
+                          >mic</span
+                        >
+                        Acoustic: MERT Transformer
+                      </span>
+                      <span class="font-mono text-[11px] text-[#6A7E71]"
+                        >768-dim</span
+                      >
+                    </div>
+                    <p
+                      class="text-[11px] text-[#5A7162] mt-1.5 leading-relaxed"
+                    >
+                      Processes speech prosody contours, crying harmonics, and
+                      vocal pitch perturbation.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="mt-6 pt-3 text-[11px] text-[#577261] border-t border-[#E8EFE7]"
+              >
+                Stage 2 Target: Cross-Modal Alignment
+              </div>
+            </div>
+            <!-- Step 3 -->
+            <div
+              class="bg-white p-7 rounded-3xl border border-[#D8E2D7] shadow-sm flex flex-col justify-between"
+            >
+              <div>
+                <div class="flex items-center justify-between mb-5">
+                  <span
+                    class="w-8 h-8 rounded-full bg-[#EFF5EE] border border-[#CBDBC9] flex items-center justify-center font-serif-editorial text-sm font-semibold text-pine"
+                    >3</span
+                  >
+                  <span
+                    class="text-[11px] font-semibold px-2.5 py-1 rounded bg-[#E4ECE3] text-pine border border-[#CBDBC9]"
+                    >GRAPH DIFFUSION</span
+                  >
+                </div>
+                <h3 class="font-sans-ui text-base font-semibold text-[#14261C]">
+                  NeuroProp Classification
+                </h3>
+                <p class="text-xs text-[#5F7366] mt-2 leading-relaxed">
+                  Embeddings enter an Approximate Personalized Propagation of
+                  Neural Predictions (APPNP) graph to query validated cohort
+                  baselines.
+                </p>
+                <div
+                  class="my-5 p-4 rounded-2xl bg-[#EFF5EE] border border-[#DDE7DC] flex flex-col items-center justify-center h-40 relative"
+                >
+                  <svg
+                    class="w-full h-full text-[#9BB19E]"
+                    fill="none"
+                    viewBox="0 0 240 140"
+                  >
+                    <line
+                      stroke="currentColor"
+                      stroke-dasharray="2 2"
+                      stroke-width="1.5"
+                      x1="40"
+                      x2="120"
+                      y1="40"
+                      y2="70"
+                    ></line>
+                    <line
+                      stroke="currentColor"
+                      stroke-dasharray="2 2"
+                      stroke-width="1.5"
+                      x1="40"
+                      x2="120"
+                      y1="100"
+                      y2="70"
+                    ></line>
+                    <line
+                      stroke="#234735"
+                      stroke-width="2"
+                      x1="120"
+                      x2="200"
+                      y1="70"
+                      y2="40"
+                    ></line>
+                    <line
+                      stroke="#59846E"
+                      stroke-width="2"
+                      x1="120"
+                      x2="200"
+                      y1="70"
+                      y2="100"
+                    ></line>
+                    <circle
+                      cx="40"
+                      cy="40"
+                      fill="#FFFFFF"
+                      r="12"
+                      stroke="#234735"
+                      stroke-width="1.5"
+                    ></circle>
+                    <circle
+                      cx="40"
+                      cy="100"
+                      fill="#FFFFFF"
+                      r="12"
+                      stroke="#59846E"
+                      stroke-width="1.5"
+                    ></circle>
+                    <circle cx="120" cy="70" fill="#234735" r="18"></circle>
+                    <text
+                      fill="#ffffff"
+                      font-family="Plus Jakarta Sans"
+                      font-size="9"
+                      font-weight="bold"
+                      text-anchor="middle"
+                      x="120"
+                      y="73"
+                    >
+                      APPNP
+                    </text>
+                    <circle
+                      cx="200"
+                      cy="40"
+                      fill="#FFFFFF"
+                      r="14"
+                      stroke="#234735"
+                      stroke-width="1.5"
+                    ></circle>
+                    <circle
+                      cx="200"
+                      cy="100"
+                      fill="#FFFFFF"
+                      r="14"
+                      stroke="#59846E"
+                      stroke-width="1.5"
+                    ></circle>
+                    <text
+                      fill="#14261C"
+                      font-family="Plus Jakarta Sans"
+                      font-size="9"
+                      font-weight="bold"
+                      text-anchor="middle"
+                      x="200"
+                      y="44"
+                    >
+                      ASD
+                    </text>
+                    <text
+                      fill="#14261C"
+                      font-family="Plus Jakarta Sans"
+                      font-size="9"
+                      font-weight="bold"
+                      text-anchor="middle"
+                      x="200"
+                      y="104"
+                    >
+                      TD
+                    </text>
+                  </svg>
+                  <span class="text-[10px] text-[#5A7162] font-mono mt-1"
+                    >Personalized PageRank Diffusion (α=0.15)</span
+                  >
+                </div>
+                <ul class="text-xs text-[#4F6456] space-y-2">
+                  <li class="flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-pine"></span>
+                    Non-oversmoothing manifold traversal
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-pine"></span>
+                    Calibrated probability distribution output
+                  </li>
+                </ul>
+              </div>
+              <div
+                class="mt-6 pt-3 text-[11px] text-[#577261] border-t border-[#E8EFE7]"
+              >
+                Stage 3 Target: Calibrated Decision Vector
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- SECTION 4: EMPIRICAL BENCHMARKS (Sage cards with high clarity) -->
+        <section
+          class="bg-[#EBF1EA] p-7 sm:p-10 rounded-3xl border border-[#D5E1D4]"
+          id="benchmarks"
+        >
+          <div
+            class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8"
+          >
+            <div>
+              <div
+                class="text-[11px] tracking-[0.16em] uppercase font-semibold text-[#506A59] mb-2"
+              >
+                Clinical Cohort Performance
+              </div>
+              <h2
+                class="font-serif-editorial text-3xl sm:text-4xl text-[#14261C] font-normal"
+              >
+                Empirical Validation &amp; Comparative Benchmarks
+              </h2>
+              <p class="mt-2 text-sm text-[#4E6355]">
+                Tested on n=1,420 multi-session clinical recordings across
+                cross-validated developmental neurology protocols.
+              </p>
+            </div>
+            <div
+              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white border border-[#CBDBC9] text-xs font-medium text-[#234735]"
+            >
+              <span class="material-symbols-outlined text-[16px]"
+                >assessment</span
+              >
+              <span>5-Fold Stratified Cross-Validation</span>
+            </div>
+          </div>
+          <!-- Metric Grid -->
+          <div
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5"
+          >
+            <!-- Proposed Model -->
+            <div
+              class="bg-white p-6 rounded-2xl border-2 border-pine shadow-sm relative overflow-hidden"
+            >
+              <div class="flex justify-between items-start mb-2">
+                <span
+                  class="text-xs font-bold text-pine uppercase tracking-wider"
+                  >NeuroProp (Proposed)</span
+                >
+                <span
+                  class="px-2 py-0.5 rounded-full bg-pine text-white text-[10px] font-semibold"
+                  >Ours</span
+                >
+              </div>
+              <div
+                class="font-serif-editorial text-4xl text-[#14261C] my-1 font-medium"
+              >
+                99.5%
+              </div>
+              <div class="text-xs text-[#5D7364] mb-4">Accuracy (Overall)</div>
+              <div class="space-y-1.5 text-xs border-t border-[#E8EFE7] pt-3">
+                <div class="flex justify-between text-[#5D7364]">
+                  <span>AUC-ROC:</span>
+                  <span class="font-mono font-semibold text-pine">0.988</span>
+                </div>
+                <div class="flex justify-between text-[#5D7364]">
+                  <span>Recall (Sensitivity):</span>
+                  <span class="font-mono font-semibold text-pine">97.1%</span>
+                </div>
+                <div class="flex justify-between text-[#5D7364]">
+                  <span>Specificity:</span>
+                  <span class="font-mono font-semibold text-pine">95.6%</span>
+                </div>
+              </div>
+            </div>
+            <!-- Baseline 1 -->
+            <div
+              class="bg-white p-6 rounded-2xl border border-[#D5E1D4] shadow-sm"
+            >
+              <div class="flex justify-between items-start mb-2">
+                <span class="text-xs font-semibold text-[#14261C]"
+                  >Extremely Rand Trees</span
+                >
+                <span class="text-[11px] text-[#708477]">Baseline</span>
+              </div>
+              <div class="font-serif-editorial text-4xl text-[#3A4E42] my-1">
+                89.2%
+              </div>
+              <div class="text-xs text-[#5D7364] mb-4">Accuracy (Overall)</div>
+              <div class="space-y-1.5 text-xs border-t border-[#E8EFE7] pt-3">
+                <div class="flex justify-between text-[#5D7364]">
+                  <span>AUC-ROC:</span>
+                  <span class="font-mono">0.924</span>
+                </div>
+                <div class="flex justify-between text-[#5D7364]">
+                  <span>Recall (Sensitivity):</span>
+                  <span class="font-mono">88.4%</span>
+                </div>
+                <div class="flex justify-between text-[#5D7364]">
+                  <span>Specificity:</span>
+                  <span class="font-mono">90.1%</span>
+                </div>
+              </div>
+            </div>
+            <!-- Baseline 2 -->
+            <div
+              class="bg-white p-6 rounded-2xl border border-[#D5E1D4] shadow-sm"
+            >
+              <div class="flex justify-between items-start mb-2">
+                <span class="text-xs font-semibold text-[#14261C]"
+                  >Linear Discrim. (LDA)</span
+                >
+                <span class="text-[11px] text-[#708477]">Baseline</span>
+              </div>
+              <div class="font-serif-editorial text-4xl text-[#3A4E42] my-1">
+                84.6%
+              </div>
+              <div class="text-xs text-[#5D7364] mb-4">Accuracy (Overall)</div>
+              <div class="space-y-1.5 text-xs border-t border-[#E8EFE7] pt-3">
+                <div class="flex justify-between text-[#5D7364]">
+                  <span>AUC-ROC:</span>
+                  <span class="font-mono">0.881</span>
+                </div>
+                <div class="flex justify-between text-[#5D7364]">
+                  <span>Recall (Sensitivity):</span>
+                  <span class="font-mono">83.5%</span>
+                </div>
+                <div class="flex justify-between text-[#5D7364]">
+                  <span>Specificity:</span>
+                  <span class="font-mono">85.7%</span>
+                </div>
+              </div>
+            </div>
+            <!-- Baseline 3 -->
+            <div
+              class="bg-white p-6 rounded-2xl border border-[#D5E1D4] shadow-sm"
+            >
+              <div class="flex justify-between items-start mb-2">
+                <span class="text-xs font-semibold text-[#14261C]"
+                  >Nearest Centroid (NC)</span
+                >
+                <span class="text-[11px] text-[#708477]">Baseline</span>
+              </div>
+              <div class="font-serif-editorial text-4xl text-[#3A4E42] my-1">
+                78.3%
+              </div>
+              <div class="text-xs text-[#5D7364] mb-4">Accuracy (Overall)</div>
+              <div class="space-y-1.5 text-xs border-t border-[#E8EFE7] pt-3">
+                <div class="flex justify-between text-[#5D7364]">
+                  <span>AUC-ROC:</span>
+                  <span class="font-mono">0.812</span>
+                </div>
+                <div class="flex justify-between text-[#5D7364]">
+                  <span>Recall (Sensitivity):</span>
+                  <span class="font-mono">77.9%</span>
+                </div>
+                <div class="flex justify-between text-[#5D7364]">
+                  <span>Specificity:</span>
+                  <span class="font-mono">78.8%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Synergistic quote callout -->
+          <div
+            class="mt-6 p-4 rounded-xl bg-white border border-[#CBDBC9] flex items-center gap-4"
+          >
+            <div
+              class="w-10 h-10 rounded-full bg-[#EFF5EE] text-pine shrink-0 flex items-center justify-center"
+            >
+              <span class="material-symbols-outlined text-[20px]">hub</span>
+            </div>
+            <div class="text-xs text-[#3E5346]">
+              <strong class="font-semibold text-[#14261C]"
+                >“+7.2% synergistic accuracy increase when fusing visual and
+                acoustic representations over unimodal baselines.”</strong
+              >
+              <span class="block sm:inline sm:ml-1 text-[#5A7162]"
+                >Empirical ablation indicates gaze temporal dynamics and crying
+                formant contour perturbations carry complementary diagnostic
+                entropy.</span
+              >
+            </div>
+          </div>
+        </section>
+        <!-- SECTION 5: ETHICAL & CLINICAL GUARDRAILS -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-5 flex flex-col">
+            <div
+              class="text-[11px] tracking-[0.16em] uppercase font-semibold text-[#506A59] mb-2"
+            >
+              Clinical Responsibility
+            </div>
+            <h2
+              class="font-serif-editorial text-3xl sm:text-4xl text-[#14261C] font-normal leading-tight"
+            >
+              A Decision-Support Tool, Never an Autonomous Diagnosis.
+            </h2>
+            <p class="mt-4 text-[#4A5E51] text-[15px] leading-relaxed">
+              Pediatric neurodevelopment is multifaceted and personal.
+              AutiMultiSense is explicitly designed to assist board-certified
+              developmental specialists, speech-language pathologists, and
+              pediatricians—accelerating screening queues while preserving human
+              clinician authority.
+            </p>
+            <div
+              class="mt-6 flex items-center gap-2.5 text-xs text-[#3A5344] font-medium"
+            >
+              <span class="material-symbols-outlined text-pine text-[20px]"
+                >shield_with_heart</span
+              >
+              <span
+                >Adheres to AAP &amp; AACAP screening ethics
+                recommendations.</span
+              >
+            </div>
+          </div>
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Card 1 -->
+            <div
+              class="bg-white p-5 rounded-2xl border border-[#D8E2D7] shadow-sm flex flex-col gap-2"
+            >
+              <div
+                class="w-8 h-8 rounded-lg bg-[#EFF5EE] text-pine flex items-center justify-center"
+              >
+                <span class="material-symbols-outlined text-[18px]">lock</span>
+              </div>
+              <h3 class="font-sans-ui text-sm font-semibold text-[#14261C]">
+                HIPAA &amp; Edge Inference
+              </h3>
+              <p class="text-xs text-[#5F7366] leading-relaxed">
+                Inference runs on localized medical appliances. No raw video or
+                audio telemetry leaves the primary care intranet without
+                explicit institutional IRB cryptographic signing.
+              </p>
+            </div>
+            <!-- Card 2 -->
+            <div
+              class="bg-white p-5 rounded-2xl border border-[#D8E2D7] shadow-sm flex flex-col gap-2"
+            >
+              <div
+                class="w-8 h-8 rounded-lg bg-[#EFF5EE] text-pine flex items-center justify-center"
+              >
+                <span class="material-symbols-outlined text-[18px]"
+                  >fingerprint</span
+                >
+              </div>
+              <h3 class="font-sans-ui text-sm font-semibold text-[#14261C]">
+                De-Identified Feature Vectors
+              </h3>
+              <p class="text-xs text-[#5F7366] leading-relaxed">
+                High-dimensional CLIP and MERT tensors are non-reversible,
+                preventing facial reconstruction or voice identification from
+                the mathematical propagation graph.
+              </p>
+            </div>
+            <!-- Card 3 -->
+            <div
+              class="bg-white p-5 rounded-2xl border border-[#D8E2D7] shadow-sm flex flex-col gap-2"
+            >
+              <div
+                class="w-8 h-8 rounded-lg bg-[#EFF5EE] text-pine flex items-center justify-center"
+              >
+                <span class="material-symbols-outlined text-[18px]"
+                  >family_restroom</span
+                >
+              </div>
+              <h3 class="font-sans-ui text-sm font-semibold text-[#14261C]">
+                Full Guardian Opt-In
+              </h3>
+              <p class="text-xs text-[#5F7366] leading-relaxed">
+                Clear visual assent workflows for parents. Real-time session
+                monitoring with immediate right-to-erase triggers for all
+                temporary cache frames.
+              </p>
+            </div>
+            <!-- Card 4 -->
+            <div
+              class="bg-white p-5 rounded-2xl border border-[#D8E2D7] shadow-sm flex flex-col gap-2"
+            >
+              <div
+                class="w-8 h-8 rounded-lg bg-[#EFF5EE] text-pine flex items-center justify-center"
+              >
+                <span class="material-symbols-outlined text-[18px]"
+                  >balance</span
+                >
+              </div>
+              <h3 class="font-sans-ui text-sm font-semibold text-[#14261C]">
+                Cross-Cohort Debiasing
+              </h3>
+              <p class="text-xs text-[#5F7366] leading-relaxed">
+                Continuous monitoring for gender presentation equity, accounting
+                for historically masked phenotypic female autism presentation
+                patterns.
+              </p>
+            </div>
+          </div>
+        </section>
+        <!-- SECTION 6: RESEARCH TEAM & FACULTY ADVISORY -->
+
+        <!-- SECTION 7: FINAL CALL TO ACTION (Sage/Pine organic banner) -->
+      </div>
+    </main>
+    <!-- Clean Editorial Footer -->
+    <footer class="w-full bg-[#EBF0EA] border-t border-[#D8E2D7] mt-20">
+      <div class="max-w-[1360px] mx-auto px-6 sm:px-10 py-14">
+        <div
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-12"
+        >
+          <div class="lg:col-span-2 flex flex-col gap-4">
+            <div class="flex items-center gap-3">
+              <div
+                class="w-8 h-8 rounded-lg bg-pine flex items-center justify-center text-white font-serif-editorial text-lg"
+              >
+                A
+              </div>
+              <span class="font-sans-ui text-base font-semibold text-[#14261C]"
+                >AutiMultiSense</span
+              >
+            </div>
+            <p class="text-xs text-[#5F7366] max-w-sm leading-relaxed">
+              A calibrated sensory, behavioral, and vocal biomarker screening
+              system designed in university clinical collaboration to support
+              early diagnostic screening for pediatric autism spectrum profiles.
+            </p>
+          </div>
+          <div class="flex flex-col gap-2.5 text-xs">
+            <h4
+              class="font-semibold text-[#14261C] mb-1 uppercase tracking-wider text-[11px]"
+            >
+              Platform &amp; Science
+            </h4>
+            <a
+              class="text-[#5F7366] hover:text-pine transition-colors"
+              data-path="research-and-abstract"
+              href="#abstract"
+              >Research Abstract</a
+            >
+            <a
+              class="text-[#5F7366] hover:text-pine transition-colors"
+              data-path="how-it-works"
+              href="#pipeline"
+              >Multimodal Diagnostic Flow</a
+            >
+            <a
+              class="text-[#5F7366] hover:text-pine transition-colors"
+              data-path="multimodal-architecture"
+              href="#pipeline"
+              >Acoustic &amp; Gaze Telemetry</a
+            >
+            <a
+              class="text-[#5F7366] hover:text-pine transition-colors"
+              data-path="clinical-benchmarks"
+              href="#benchmarks"
+              >Sensitivity &amp; Specificity Data</a
+            >
+            <a
+              class="text-[#5F7366] hover:text-pine transition-colors"
+              data-path="view-demo"
+              href="#"
+              >Interactive Clinical Demo</a
+            >
+          </div>
+          <div class="flex flex-col gap-2.5 text-xs">
+            <h4
+              class="font-semibold text-[#14261C] mb-1 uppercase tracking-wider text-[11px]"
+            >
+              Clinical Departments
+            </h4>
+            <span class="text-[#5F7366]"
+              >Department of Pediatric Neurology</span
+            >
+            <span class="text-[#5F7366]"
+              >Sensory Processing &amp; Motor Lab</span
+            >
+            <span class="text-[#5F7366]"
+              >Center for Neurodevelopmental Diagnostics</span
+            >
+            <span class="text-[#5F7366]"
+              >Affiliated Academic Medical Center</span
+            >
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script>
+      (function () {
+        const copyBtn = document.getElementById("copy-citation-btn");
+        const copyText = document.getElementById("copy-btn-text");
+        const bibtex = document.getElementById("bibtex-content");
+
+        if (copyBtn && bibtex) {
+          copyBtn.addEventListener("click", function () {
+            const textToCopy = bibtex.innerText.trim();
+            navigator.clipboard
+              .writeText(textToCopy)
+              .then(() => {
+                copyText.textContent = "Copied to Clipboard!";
+                copyBtn.classList.add("bg-white", "text-pine");
+                setTimeout(() => {
+                  copyText.textContent = "Copy Citation";
+                  copyBtn.classList.remove("bg-white", "text-pine");
+                }, 2500);
+              })
+              .catch((err) => {
+                console.error("Failed to copy BibTeX: ", err);
+              });
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

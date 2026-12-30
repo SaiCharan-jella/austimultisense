@@ -1,0 +1,1601 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AutiMultiSense Dashboard</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background: #f7faf7;
+        color: #181c1b;
+      }
+
+      :root {
+        --pine: #234735;
+        --pine-dark: #14261c;
+        --sage: #e4ece3;
+        --background: #f7faf7;
+        --border: #d8e2d7;
+        --muted: #5e6c63;
+      }
+
+      .sidebar {
+        width: 250px;
+        position: fixed;
+        inset: 0 auto 0 0;
+        background: #f1f4f1;
+        border-right: 1px solid var(--border);
+        padding: 24px 16px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        z-index: 100;
+      }
+
+      .brand {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        padding: 8px;
+        margin-bottom: 35px;
+      }
+
+      .brand-icon {
+        width: 40px;
+        height: 40px;
+        background: var(--pine);
+        color: white;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        font-family: Georgia, serif;
+        font-size: 25px;
+      }
+
+      .brand-title {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--pine);
+      }
+
+      .brand-subtitle {
+        font-size: 9px;
+        letter-spacing: 1.2px;
+        color: var(--muted);
+        margin-top: 4px;
+        text-transform: uppercase;
+      }
+
+      .nav-label {
+        font-size: 10px;
+        color: var(--muted);
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 0 12px;
+        margin-bottom: 12px;
+      }
+
+      .nav-link {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+        margin-bottom: 5px;
+        border-radius: 8px;
+        color: #536158;
+        text-decoration: none;
+        font-size: 14px;
+        transition: 0.2s;
+      }
+
+      .nav-link:hover {
+        background: #e5ebe5;
+        color: var(--pine);
+      }
+
+      .nav-link.active {
+        background: #dae5dd;
+        color: var(--pine);
+        border-left: 3px solid var(--pine);
+        font-weight: 600;
+      }
+
+      .nav-link .material-symbols-outlined {
+        font-size: 20px;
+      }
+
+      .sidebar-user {
+        padding: 12px;
+        border-radius: 12px;
+        background: #e6e9e6;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .avatar {
+        width: 35px;
+        height: 35px;
+        background: var(--pine);
+        color: white;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .user-name {
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .user-role {
+        font-size: 10px;
+        color: var(--muted);
+        margin-top: 3px;
+      }
+
+      .logout {
+        margin-left: auto;
+        text-decoration: none;
+        color: var(--muted);
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+      }
+
+      .logout:hover {
+        color: #b42318;
+        background: white;
+      }
+
+      /* MAIN */
+
+      .main-wrapper {
+        margin-left: 250px;
+        min-height: 100vh;
+      }
+
+      .topbar {
+        height: 68px;
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(247, 250, 247, 0.92);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 32px;
+      }
+
+      .topbar-label {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+        color: var(--muted);
+      }
+
+      .topbar-title {
+        font-size: 14px;
+        font-weight: 600;
+        margin-top: 4px;
+      }
+
+      .topbar-user {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .content {
+        max-width: 1450px;
+        padding: 30px;
+        margin: auto;
+      }
+
+      /* WELCOME */
+
+      .welcome {
+        background: #dce7df;
+        border-radius: 18px;
+        padding: 35px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 25px;
+      }
+
+      .welcome::before,
+      .welcome::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        border: 1px solid rgba(35, 71, 53, 0.12);
+        pointer-events: none;
+      }
+
+      .welcome::before {
+        width: 350px;
+        height: 350px;
+        right: -100px;
+        top: -160px;
+      }
+
+      .welcome::after {
+        width: 260px;
+        height: 260px;
+        right: -50px;
+        top: -110px;
+      }
+
+      .welcome-content {
+        position: relative;
+        z-index: 1;
+      }
+
+      .welcome-label {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+        color: #526b59;
+        font-weight: 600;
+      }
+
+      .welcome h1 {
+        font-family: "Newsreader", serif;
+        font-size: clamp(30px, 4vw, 43px);
+        font-weight: 400;
+        margin: 14px 0;
+        color: var(--pine);
+      }
+
+      .welcome h1 span {
+        font-style: italic;
+        color: #607767;
+      }
+
+      .welcome p {
+        font-size: 13px;
+        line-height: 1.8;
+        color: #53665a;
+        max-width: 620px;
+      }
+
+      .welcome-logo {
+        width: 90px;
+        height: 90px;
+        background: var(--pine);
+        color: white;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-family: Georgia, serif;
+        font-size: 44px;
+        flex-shrink: 0;
+        position: relative;
+        z-index: 1;
+      }
+
+      /* SECTION */
+
+      .section {
+        margin-top: 35px;
+      }
+
+      .section-header {
+        margin-bottom: 20px;
+      }
+
+      .eyebrow {
+        color: var(--muted);
+        font-size: 10px;
+        letter-spacing: 1.5px;
+        font-weight: 600;
+      }
+
+      .section-header h2 {
+        font-family: "Newsreader", serif;
+        color: var(--pine);
+        font-size: 30px;
+        font-weight: 400;
+        margin-top: 8px;
+      }
+
+      .section-header p {
+        color: var(--muted);
+        font-size: 12px;
+        margin-top: 8px;
+        line-height: 1.7;
+      }
+
+      /* SCREENING CARDS */
+
+      .screening-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+      }
+
+      .modality-inputs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .screening-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        transition: 0.2s;
+      }
+
+      .screening-card:hover {
+        box-shadow: 0 8px 25px rgba(35, 71, 53, 0.06);
+        transform: translateY(-2px);
+      }
+
+      .card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .screening-icon {
+        width: 42px;
+        height: 42px;
+        background: #e8f0e7;
+        color: var(--pine);
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+      }
+
+      .screening-icon .material-symbols-outlined {
+        font-size: 22px;
+      }
+
+      .modality {
+        font-size: 9px;
+        letter-spacing: 1px;
+        font-weight: 600;
+        background: #f1f4f1;
+        color: var(--pine);
+        padding: 7px 10px;
+        border-radius: 30px;
+      }
+
+      .screening-card h3 {
+        font-size: 17px;
+        font-weight: 600;
+      }
+
+      .screening-card-description {
+        font-size: 12px;
+        line-height: 1.8;
+        color: var(--muted);
+        margin-top: 8px;
+      }
+
+      .pipeline {
+        background: #f1f4f1;
+        border-radius: 8px;
+        padding: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        flex-wrap: wrap;
+        font-size: 10px;
+        color: #536158;
+      }
+
+      .pipeline-step {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .pipeline-dot {
+        width: 7px;
+        height: 7px;
+        background: #829487;
+        border-radius: 50%;
+      }
+
+      .pipeline-step:first-child {
+        color: var(--pine);
+        font-weight: 600;
+      }
+
+      .pipeline-step:first-child .pipeline-dot {
+        background: var(--pine);
+      }
+
+      /* UPLOAD */
+
+      .upload-box {
+        border: 1px dashed #bdcdbd;
+        background: #f8faf8;
+        border-radius: 12px;
+        min-height: 150px;
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      .upload-box:hover {
+        border-color: var(--pine);
+        background: #eff5ee;
+      }
+
+      .upload-icon {
+        width: 45px;
+        height: 45px;
+        background: #e6eee5;
+        color: var(--pine);
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        margin-bottom: 12px;
+      }
+
+      .upload-title {
+        font-size: 12px;
+        font-weight: 600;
+        color: #273a2e;
+      }
+
+      .upload-subtitle {
+        font-size: 10px;
+        color: var(--muted);
+        margin-top: 6px;
+      }
+
+      .file-name {
+        font-size: 11px;
+        color: var(--pine);
+        font-weight: 600;
+        margin-top: 12px;
+        word-break: break-word;
+      }
+
+      .file-input {
+        display: none;
+      }
+
+      /* Keep upload feedback in the screening workspace so batch results are
+         visible next to the submitted screening inputs. */
+      .screening-status {
+        margin-top: 18px;
+        padding: 14px 16px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: #fff;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.6;
+      }
+
+      .screening-status[hidden] {
+        display: none;
+      }
+      .screening-status.error {
+        border-color: #f0c7c2;
+        color: #9a3025;
+      }
+      .screening-status.success {
+        border-color: #b8cbb7;
+        color: var(--pine);
+      }
+      .batch-results {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+      }
+      .batch-results th,
+      .batch-results td {
+        padding: 8px;
+        border-bottom: 1px solid var(--border);
+        text-align: left;
+      }
+      .screening-result-list { display: grid; gap: 12px; margin-top: 14px; }
+      .screening-result-card { padding: 14px; border: 1px solid var(--border); border-radius: 10px; background: #fff; color: #29342e; }
+      .screening-result-card h3 { margin: 0 0 4px; font-size: 14px; }
+      .screening-result-card p { margin: 6px 0; }
+      .screening-result-card .result-summary { color: var(--pine); font-weight: 600; }
+      .result-inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+      .result-input { min-width: 0; padding: 10px; border-radius: 8px; background: #f6f8f5; }
+      .result-input strong { display: block; margin-bottom: 7px; font-size: 11px; }
+      .result-image-preview { display: block; width: 100%; max-height: 220px; object-fit: contain; border-radius: 6px; background: #e9ede8; }
+      .result-audio-player { width: 100%; }
+      .probability-row { display: grid; grid-template-columns: 90px 1fr 48px; align-items: center; gap: 8px; margin-top: 7px; font-size: 11px; }
+      .probability-track { height: 8px; overflow: hidden; border-radius: 8px; background: #e8ece8; }
+      .probability-fill { height: 100%; border-radius: inherit; background: var(--pine); }
+      .result-caveat { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 11px; }
+      @media (max-width: 600px) { .result-inputs { grid-template-columns: 1fr; } }
+      .history-list { display: grid; gap: 12px; margin-top: 18px; }
+      .history-card { padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
+      .history-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+      .history-card h3 { margin: 0; color: var(--pine); font-size: 14px; }
+      .history-card p { margin: 6px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; }
+      .history-prediction { font-weight: 700; text-align: right; color: var(--pine); white-space: nowrap; }
+      .history-empty { margin-top: 16px; padding: 18px; border: 1px dashed var(--border); border-radius: 10px; color: var(--muted); font-size: 12px; }
+      .history-delete-button { margin-top: 12px; padding: 7px 10px; border: 1px solid #e6c8c4; border-radius: 6px; background: #fff; color: #9a3025; font: inherit; font-size: 11px; font-weight: 600; cursor: pointer; }
+      .history-delete-button:hover { background: #fff5f3; }
+      .history-delete-button:disabled { opacity: .6; cursor: wait; }
+      .history-clear-button { margin-top: 12px; padding: 9px 12px; border: 1px solid #d9a8a2; border-radius: 7px; background: #fff; color: #8e2d24; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+      .history-clear-button:hover:not(:disabled) { background: #fff5f3; }
+      .history-clear-button:disabled { opacity: .5; cursor: not-allowed; }
+
+      /* CARD FOOTER */
+
+      .card-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: auto;
+      }
+
+      .model-label {
+        font-size: 10px;
+        color: var(--muted);
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .run-button {
+        border: none;
+        background: var(--pine);
+        color: white;
+        border-radius: 8px;
+        padding: 11px 15px;
+        font-size: 11px;
+        font-family: inherit;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      .run-button:hover {
+        background: #1a3728;
+      }
+
+      .run-button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      /* INFO CARDS */
+
+      .info-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin-top: 30px;
+      }
+
+      .info-card {
+        background: white;
+        border: 1px solid var(--border);
+        padding: 20px;
+        border-radius: 14px;
+        display: flex;
+        gap: 15px;
+        align-items: center;
+      }
+
+      .info-icon {
+        width: 45px;
+        height: 45px;
+        background: #e8f0e7;
+        color: var(--pine);
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+      }
+
+      .info-card h3 {
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .info-card p {
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 1.6;
+        margin-top: 5px;
+      }
+
+      /* Evaluation cards use the notebook's saved held-out report values. */
+      .evaluation-block {
+        margin-top: 34px;
+      }
+
+      .evaluation-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 20px;
+        margin-bottom: 16px;
+      }
+
+      .evaluation-heading h3 {
+        margin-top: 4px;
+        color: var(--pine);
+        font-family: "Newsreader", serif;
+        font-size: 24px;
+        font-weight: 400;
+      }
+
+      .evaluation-note {
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 1.6;
+      }
+
+      .model-results-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .result-charts {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin: 18px 0;
+      }
+
+      .result-chart-card {
+        min-width: 0;
+        padding: 18px;
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+      }
+
+      .result-chart-card h4 { font-size: 13px; font-weight: 600; }
+      .result-chart-card p { color: var(--muted); font-size: 10px; margin-top: 5px; }
+      .result-chart { width: 100%; height: auto; display: block; margin-top: 12px; overflow: visible; }
+
+      .model-result {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 18px;
+        min-width: 0;
+      }
+
+      .model-result.featured {
+        background: var(--pine-dark);
+        border-color: var(--pine-dark);
+        color: white;
+      }
+
+      .model-result h4 {
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .model-result .model-subtitle {
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 1.5;
+        min-height: 30px;
+        margin-top: 5px;
+      }
+
+      .model-result.featured .model-subtitle,
+      .model-result.featured .matrix-caption { color: #b8cbb7; }
+
+      .score-primary {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin: 16px 0 12px;
+      }
+
+      .score-primary strong { font-size: 25px; color: var(--pine); }
+      .model-result.featured .score-primary strong { color: #b8e5c4; }
+      .score-primary span { color: var(--muted); font-size: 10px; }
+      .model-result.featured .score-primary span { color: #b8cbb7; }
+
+      .score-list {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        margin-bottom: 16px;
+      }
+
+      .score-list div {
+        background: #f1f4f1;
+        border-radius: 7px;
+        padding: 7px 5px;
+        text-align: center;
+      }
+
+      .model-result.featured .score-list div { background: rgba(255,255,255,.1); }
+      .score-list strong { display: block; font-size: 11px; }
+      .score-list span { color: var(--muted); font-size: 8px; }
+      .model-result.featured .score-list span { color: #b8cbb7; }
+
+      .matrix-caption {
+        color: var(--muted);
+        font-size: 9px;
+        margin-bottom: 6px;
+      }
+
+      .confusion-matrix {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 3px;
+        text-align: center;
+        font-size: 10px;
+      }
+
+      .confusion-matrix th {
+        color: var(--muted);
+        font-size: 8px;
+        font-weight: 500;
+        padding: 3px 1px;
+      }
+
+      .confusion-matrix td {
+        border-radius: 5px;
+        background: #e4ece3;
+        color: var(--pine-dark);
+        font-weight: 600;
+        padding: 8px 3px;
+      }
+
+      .model-result.featured .confusion-matrix th { color: #b8cbb7; }
+      .model-result.featured .confusion-matrix td { background: rgba(255,255,255,.14); color: white; }
+      .model-result.featured .confusion-matrix td.correct { background: #a7d9b4; color: #14261c; }
+
+      @media (max-width: 1100px) {
+        .model-results-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .result-charts { grid-template-columns: 1fr; }
+      }
+
+      @media (max-width: 550px) {
+        .model-results-grid { grid-template-columns: 1fr; }
+        .evaluation-heading { align-items: flex-start; flex-direction: column; }
+      }
+
+      /* DISCLAIMER */
+
+      .disclaimer {
+        margin-top: 30px;
+        padding: 18px;
+        background: #edf3ec;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        color: #53665a;
+        font-size: 11px;
+        line-height: 1.8;
+      }
+
+      /* MOBILE */
+
+      .mobile-menu-button {
+        display: none;
+        border: 1px solid var(--border);
+        background: white;
+        border-radius: 8px;
+        width: 40px;
+        height: 40px;
+        cursor: pointer;
+      }
+
+      @media (max-width: 1050px) {
+        .screening-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .modality-inputs { grid-template-columns: 1fr; }
+
+        .content {
+          padding: 24px;
+        }
+      }
+
+      @media (max-width: 800px) {
+        .sidebar {
+          transform: translateX(-100%);
+          transition: transform 0.25s ease;
+        }
+
+        .sidebar.open {
+          transform: translateX(0);
+        }
+
+        .main-wrapper {
+          margin-left: 0;
+        }
+
+        .mobile-menu-button {
+          display: grid;
+          place-items: center;
+        }
+
+        .topbar {
+          padding: 0 20px;
+        }
+
+        .info-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 550px) {
+        .content {
+          padding: 16px;
+        }
+
+        .welcome {
+          padding: 23px;
+        }
+
+        .welcome-logo {
+          display: none;
+        }
+
+        .welcome h1 {
+          font-size: 34px;
+        }
+
+        .section-header h2 {
+          font-size: 26px;
+        }
+
+        .screening-card {
+          padding: 18px;
+        }
+
+        .pipeline {
+          justify-content: center;
+        }
+
+        .topbar-user .user-details {
+          display: none;
+        }
+
+        .card-footer {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .run-button {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar" id="sidebar">
+      <div>
+        <!-- BRAND -->
+
+        <div class="brand">
+          <div class="brand-icon">A</div>
+
+          <div>
+            <div class="brand-title">AutiMultiSense</div>
+            <div class="brand-subtitle">Pediatric AI</div>
+          </div>
+        </div>
+
+        <!-- NAVIGATION -->
+
+        <div class="nav-label">Workspace</div>
+
+        <nav>
+          <a href="{{ url_for('user_dashboard') }}" class="nav-link">
+            <span class="material-symbols-outlined"> grid_view </span>
+
+            Overview
+          </a>
+
+          <a href="#screening" class="nav-link">
+            <span class="material-symbols-outlined"> monitoring </span>
+
+            Multimodal screening
+          </a>
+
+          <a href="#model-architecture" class="nav-link">
+            <span class="material-symbols-outlined"> neurology </span>
+
+            Model architecture
+          </a>
+
+          <a href="#history" class="nav-link">
+            <span class="material-symbols-outlined"> history </span>
+
+            Screening history
+          </a>
+        </nav>
+      </div>
+
+      <!-- USER PROFILE -->
+
+      <div class="sidebar-user">
+        <div class="avatar">{{ (name[0] if name else 'U')|upper }}</div>
+
+        <div>
+          <div class="user-name">{{ name or 'User' }}</div>
+
+          <div class="user-role">User</div>
+        </div>
+
+        <a href="{{ url_for('logout') }}" class="logout" title="Sign out">
+          <span class="material-symbols-outlined"> logout </span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- ================= MAIN ================= -->
+
+    <div class="main-wrapper">
+      <!-- TOP BAR -->
+
+      <header class="topbar">
+        <div style="display: flex; align-items: center; gap: 15px">
+          <button class="mobile-menu-button" id="menuButton">
+            <span class="material-symbols-outlined"> menu </span>
+          </button>
+
+          <div>
+            <div class="topbar-label">USER WORKSPACE</div>
+          </div>
+        </div>
+
+        <div class="topbar-user">
+          <div class="avatar">{{ (name[0] if name else 'U')|upper }}</div>
+
+          <div class="user-details">
+            <div class="user-name">{{ name or 'User' }}</div>
+
+            <div class="user-role">User</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN CONTENT -->
+
+      <main class="content">
+        <!-- WELCOME -->
+
+        <section class="welcome">
+          <div class="welcome-content">
+            <div class="welcome-label">● YOUR USER WORKSPACE</div>
+
+            <h1>
+              {{ greeting }},
+              <span>{{ name or 'User' }}.</span>
+            </h1>
+
+            <p>
+              Explore multimodal screening research through pediatric image and
+              audio intelligence pipelines using CLIP and MERT feature
+              representations.
+            </p>
+          </div>
+
+          <div class="welcome-logo">A</div>
+        </section>
+
+        <!-- SCREENING WORKSPACE -->
+
+        <section class="section" id="screening">
+          <div class="section-header">
+            <div class="eyebrow">ANALYSIS WORKSPACE</div>
+
+            <h2>Multimodal screening</h2>
+
+            <p>
+              Select image and audio files. Each pair must share a filename,
+              such as p1.jpg and p1.wav.
+            </p>
+          </div>
+
+          <div class="screening-grid">
+            <!-- One screening session needs both modalities because the
+                 inference endpoint predicts from each matched image/audio pair. -->
+            <article class="screening-card">
+              <div class="card-top">
+                <div class="screening-icon"><span class="material-symbols-outlined">hub</span></div>
+                <div class="modality">IMAGE + AUDIO</div>
+              </div>
+
+              <div>
+                <h3>Screen image and audio files</h3>
+                <p class="screening-card-description">
+                  Select individual image and audio files. A single image and
+                  audio are paired automatically; for multiple files, matching
+                  filename stems are paired by CLIP, MERT, and APPNP.
+                </p>
+              </div>
+
+              <div class="pipeline">
+                <div class="pipeline-step"><span class="pipeline-dot"></span>Image + audio inputs</div>
+                <span>→</span>
+                <div class="pipeline-step"><span class="pipeline-dot"></span>CLIP + MERT features</div>
+                <span>→</span>
+                <div class="pipeline-step"><span class="pipeline-dot"></span>APPNP prediction</div>
+              </div>
+
+              <div class="modality-inputs">
+                <div>
+                  <label class="upload-box" for="imageInput">
+                    <div class="upload-icon"><span class="material-symbols-outlined">image</span></div>
+                    <div class="upload-title">Choose image files</div>
+                    <div class="upload-subtitle">JPG, PNG, WebP</div>
+                    <div class="file-name" id="imageFileName">No files selected</div>
+                  </label>
+                  <input type="file" id="imageInput" class="file-input" accept=".jpg,.jpeg,.png,.webp" multiple />
+                </div>
+                <div>
+                  <label class="upload-box" for="audioInput">
+                    <div class="upload-icon"><span class="material-symbols-outlined">graphic_eq</span></div>
+                    <div class="upload-title">Choose audio files</div>
+                    <div class="upload-subtitle">WAV, MP3, FLAC, OGG, M4A</div>
+                    <div class="file-name" id="audioFileName">No files selected</div>
+                  </label>
+                  <input type="file" id="audioInput" class="file-input" accept=".wav,.mp3,.flac,.ogg,.m4a" multiple />
+                </div>
+              </div>
+
+              <div class="card-footer">
+                <div class="model-label">
+                  <span class="material-symbols-outlined">verified</span>
+                  One file per modality can have different names; batches pair matching names, such as p1.jpg + p1.wav
+                </div>
+                <button class="run-button" id="screenRunButton" type="button">
+                  Run multimodal screening →
+                </button>
+              </div>
+            </article>
+          </div>
+          <!-- API results are rendered as text nodes below; filenames from
+               uploads are never interpreted as HTML. -->
+          <div
+            id="screeningStatus"
+            class="screening-status"
+            role="status"
+            aria-live="polite"
+            hidden
+          ></div>
+        </section>
+
+        <!-- MODEL ARCHITECTURE -->
+
+        <section class="section" id="model-architecture">
+          <div class="section-header">
+            <div class="eyebrow">RESEARCH COMPONENTS</div>
+
+            <h2>Model architecture</h2>
+
+            <p>
+              Components explored within the AutiMultiSense multimodal research
+              pipeline.
+            </p>
+          </div>
+
+          <div class="info-grid">
+            <div class="info-card">
+              <div class="info-icon">
+                <span class="material-symbols-outlined"> image </span>
+              </div>
+
+              <div>
+                <h3>CLIP</h3>
+
+                <p>Vision-language image representation.</p>
+              </div>
+            </div>
+
+            <div class="info-card">
+              <div class="info-icon">
+                <span class="material-symbols-outlined"> graphic_eq </span>
+              </div>
+
+              <div>
+                <h3>MERT</h3>
+
+                <p>Music and acoustic representation learning.</p>
+              </div>
+            </div>
+
+            <div class="info-card">
+              <div class="info-icon">
+                <span class="material-symbols-outlined"> neurology </span>
+              </div>
+
+              <div>
+                <h3>APPNP</h3>
+
+                <p>Personalized propagation neural approach.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="evaluation-block" id="model-results">
+            <div class="evaluation-heading">
+              <div>
+                <div class="eyebrow">EVALUATION OUTPUTS</div>
+                <h3>Classifier comparison</h3>
+              </div>
+              <p class="evaluation-note">
+                Notebook evaluation · held-out split of 16 samples (8 per class)<br />
+                Confusion matrices show actual classes by row and predicted classes by column.
+              </p>
+            </div>
+
+            <!-- The backend supplies only plots that exist in its results directory. -->
+            <div class="result-charts" id="evaluationGraphs" aria-live="polite">
+              <p class="evaluation-note">Loading evaluation plots…</p>
+            </div>
+            <p class="evaluation-note" style="margin-top: 12px">
+              These are results from one small research split, not a clinical validation. Performance may differ on new data.
+            </p>
+          </div>
+        </section>
+
+        <section class="section" id="history">
+          <div class="section-header">
+            <div class="eyebrow">RESEARCH RECORDS</div>
+
+            <h2>Screening history</h2>
+
+            <p>
+              Your latest completed image and audio screenings are saved to your account.
+            </p>
+          </div>
+          <button class="history-clear-button" id="clearScreeningHistory" type="button" disabled>
+            Clear all history
+          </button>
+          <div id="screeningHistory" aria-live="polite">
+            <p class="history-empty">Loading screening history…</p>
+          </div>
+        </section>
+
+        <!-- DISCLAIMER -->
+
+        <div class="disclaimer">
+          <strong>Research disclaimer:</strong>
+
+          AutiMultiSense is an academic research prototype. It is not a medical
+          diagnostic device and does not replace professional clinical
+          evaluation. No screening result should be used independently for
+          diagnosis or treatment decisions.
+        </div>
+      </main>
+    </div>
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+      // =====================================
+      // MOBILE SIDEBAR
+      // =====================================
+
+      const sidebar = document.getElementById("sidebar");
+
+      const menuButton = document.getElementById("menuButton");
+
+      menuButton.addEventListener("click", () => {
+        sidebar.classList.toggle("open");
+      });
+
+      // Close mobile sidebar when clicking outside
+
+      document.addEventListener("click", (event) => {
+        if (
+          window.innerWidth <= 800 &&
+          sidebar.classList.contains("open") &&
+          !sidebar.contains(event.target) &&
+          !menuButton.contains(event.target)
+        ) {
+          sidebar.classList.remove("open");
+        }
+      });
+
+      // Individual files and multi-file batches use the same pairing endpoint.
+      const imageInput = document.getElementById("imageInput");
+      const audioInput = document.getElementById("audioInput");
+      const imageFileName = document.getElementById("imageFileName");
+      const audioFileName = document.getElementById("audioFileName");
+      const screeningStatus = document.getElementById("screeningStatus");
+      const runButton = document.getElementById("screenRunButton");
+      const missingSelectionMessage = "Choose at least one image file and one audio file before screening.";
+      let resultObjectUrls = [];
+
+      function updateSelectionLabel(input, label, type) {
+        const count = input.files.length;
+        label.textContent = count
+          ? `${count} ${type} file(s) selected`
+          : "No files selected";
+      }
+
+      imageInput.addEventListener("change", () =>
+        updateSelectionLabel(imageInput, imageFileName, "image"),
+      );
+      audioInput.addEventListener("change", () =>
+        updateSelectionLabel(audioInput, audioFileName, "audio"),
+      );
+
+      function showStatus(message, kind = "") {
+        resultObjectUrls.forEach((url) => URL.revokeObjectURL(url));
+        resultObjectUrls = [];
+        screeningStatus.replaceChildren();
+        screeningStatus.className = `screening-status ${kind}`;
+        screeningStatus.textContent = message;
+        screeningStatus.hidden = false;
+      }
+
+      function appendResultTable(results) {
+        const imageFiles = new Map(Array.from(imageInput.files, (file) => [file.name, file]));
+        const audioFiles = new Map(Array.from(audioInput.files, (file) => [file.name, file]));
+        const list = document.createElement("div");
+        list.className = "screening-result-list";
+
+        results.forEach((result) => {
+          const card = document.createElement("article");
+          card.className = "screening-result-card";
+          const heading = document.createElement("h3");
+          heading.textContent = result.sample || "Screening result";
+          card.appendChild(heading);
+
+          const filenames = document.createElement("p");
+          filenames.textContent = `Image: ${result.image || "—"} · Audio: ${result.audio || "—"}`;
+          card.appendChild(filenames);
+
+          if (result.prediction) {
+            const summary = document.createElement("p");
+            summary.className = "result-summary";
+            summary.textContent = `Model result: ${result.prediction} (${result.confidence}% confidence)`;
+            card.appendChild(summary);
+
+            const explanation = document.createElement("p");
+            explanation.textContent = "This is the combined model output for the image and audio pair. Confidence describes the model's score for its selected class; it is not a measure of diagnostic certainty.";
+            card.appendChild(explanation);
+
+            if (result.probabilities) {
+              Object.entries(result.probabilities).forEach(([label, value]) => {
+                const row = document.createElement("div");
+                row.className = "probability-row";
+                const name = document.createElement("span");
+                name.textContent = label;
+                const track = document.createElement("div");
+                track.className = "probability-track";
+                const fill = document.createElement("div");
+                fill.className = "probability-fill";
+                fill.style.width = `${Math.max(0, Math.min(100, Number(value) || 0))}%`;
+                track.appendChild(fill);
+                const score = document.createElement("span");
+                score.textContent = `${value}%`;
+                row.append(name, track, score);
+                card.appendChild(row);
+              });
+            }
+          } else {
+            const failure = document.createElement("p");
+            failure.textContent = `Could not process this pair: ${result.error || "No result returned."}`;
+            card.appendChild(failure);
+          }
+
+          const inputs = document.createElement("div");
+          inputs.className = "result-inputs";
+          const imagePanel = document.createElement("div");
+          imagePanel.className = "result-input";
+          const imageTitle = document.createElement("strong");
+          imageTitle.textContent = "Submitted image";
+          imagePanel.appendChild(imageTitle);
+          const imageFile = imageFiles.get(result.image);
+          if (imageFile) {
+            const preview = document.createElement("img");
+            preview.className = "result-image-preview";
+            preview.alt = `Preview of ${result.image}`;
+            const imageUrl = URL.createObjectURL(imageFile);
+            resultObjectUrls.push(imageUrl);
+            preview.src = imageUrl;
+            imagePanel.appendChild(preview);
+          } else {
+            imagePanel.append("Image preview unavailable.");
+          }
+
+          const audioPanel = document.createElement("div");
+          audioPanel.className = "result-input";
+          const audioTitle = document.createElement("strong");
+          audioTitle.textContent = "Submitted audio";
+          audioPanel.appendChild(audioTitle);
+          const audioFile = audioFiles.get(result.audio);
+          if (audioFile) {
+            const player = document.createElement("audio");
+            player.className = "result-audio-player";
+            player.controls = true;
+            player.preload = "metadata";
+            const audioUrl = URL.createObjectURL(audioFile);
+            resultObjectUrls.push(audioUrl);
+            player.src = audioUrl;
+            audioPanel.appendChild(player);
+          } else {
+            audioPanel.append("Audio playback unavailable.");
+          }
+          inputs.append(imagePanel, audioPanel);
+          card.appendChild(inputs);
+          list.appendChild(card);
+        });
+
+        const caveat = document.createElement("p");
+        caveat.className = "result-caveat";
+        caveat.textContent = "Research screening only. The model does not provide separate image or audio scores, highlight influential regions or sounds, or diagnose autism. Please interpret results with qualified professionals.";
+        list.appendChild(caveat);
+        screeningStatus.appendChild(list);
+      }
+
+      async function runFileScreening() {
+        if (!imageInput.files.length || !audioInput.files.length) {
+          showStatus(missingSelectionMessage, "error");
+          return;
+        }
+
+        // Disable the single workflow action while its batch request is active.
+        runButton.disabled = true;
+        showStatus("Uploading selected inputs and running paired screening…");
+        const payload = new FormData();
+        Array.from(imageInput.files).forEach((file) =>
+          payload.append("images", file, file.name),
+        );
+        Array.from(audioInput.files).forEach((file) =>
+          payload.append("audios", file, file.name),
+        );
+
+        try {
+          const response = await fetch("{{ url_for('screen_batch') }}", {
+            method: "POST",
+            body: payload,
+            headers: { Accept: "application/json" },
+          });
+          // Keep a useful message if a proxy or server returns non-JSON errors.
+          const contentType = response.headers.get("content-type") || "";
+          const data = contentType.includes("application/json")
+            ? await response.json()
+            : {};
+          if (!response.ok)
+            throw new Error(
+              data.error || `Screening request failed (${response.status}).`,
+            );
+
+          showStatus(
+            `${data.successful_results} of ${data.total_pairs} matched pair(s) screened; ${data.failed_results} failed.`,
+            data.failed_results ? "error" : "success",
+          );
+          appendResultTable(data.results || []);
+          await loadScreeningHistory();
+          const details = [];
+          if (data.unmatched_images?.length)
+            details.push(
+              `Unmatched images: ${data.unmatched_images.join(", ")}`,
+            );
+          if (data.unmatched_audios?.length)
+            details.push(
+              `Unmatched audio: ${data.unmatched_audios.join(", ")}`,
+            );
+          if (
+            data.unsupported_images?.length ||
+            data.unsupported_audios?.length
+          )
+            details.push("Unsupported files were skipped.");
+          if (details.length) {
+            const note = document.createElement("p");
+            note.textContent = details.join(" · ");
+            screeningStatus.appendChild(note);
+          }
+        } catch (error) {
+          // A 401 commonly means the session expired; retain the API message so
+          // service and validation errors are actionable to the user.
+          showStatus(
+            error.message || "Unable to reach the screening service.",
+            "error",
+          );
+        } finally {
+          runButton.disabled = false;
+        }
+      }
+
+      runButton.addEventListener("click", runFileScreening);
+
+      async function loadScreeningHistory() {
+        const container = document.getElementById("screeningHistory");
+        const clearButton = document.getElementById("clearScreeningHistory");
+        clearButton.disabled = true;
+        try {
+          const response = await fetch("{{ url_for('screening_history') }}", {
+            headers: { Accept: "application/json" },
+          });
+          const data = await response.json();
+          if (!response.ok)
+            throw new Error(data.error || "Could not load screening history.");
+
+          container.replaceChildren();
+          if (!data.history?.length) {
+            const empty = document.createElement("p");
+            empty.className = "history-empty";
+            empty.textContent = "No screenings saved yet. Completed screenings will appear here.";
+            container.appendChild(empty);
+            return;
+          }
+          clearButton.disabled = false;
+
+          const list = document.createElement("div");
+          list.className = "history-list";
+          data.history.forEach((entry) => {
+            const card = document.createElement("article");
+            card.className = "history-card";
+            const top = document.createElement("div");
+            top.className = "history-card-top";
+            const title = document.createElement("h3");
+            title.textContent = entry.sample || "Screening";
+            const prediction = document.createElement("div");
+            prediction.className = "history-prediction";
+            prediction.textContent = `${entry.prediction} · ${entry.confidence}%`;
+            top.append(title, prediction);
+            card.appendChild(top);
+
+            const recorded = document.createElement("p");
+            const date = new Date(entry.created_at);
+            recorded.textContent = Number.isNaN(date.getTime())
+              ? "Date unavailable"
+              : date.toLocaleString();
+            card.appendChild(recorded);
+
+            const files = document.createElement("p");
+            files.textContent = `Image: ${entry.image_filename} · Audio: ${entry.audio_filename}`;
+            card.appendChild(files);
+
+            if (entry.probabilities && Object.keys(entry.probabilities).length) {
+              const scores = document.createElement("p");
+              scores.textContent = `Class probabilities: ${Object.entries(entry.probabilities)
+                .map(([label, value]) => `${label} ${value}%`)
+                .join(" · ")}`;
+              card.appendChild(scores);
+            }
+            const deleteButton = document.createElement("button");
+            deleteButton.className = "history-delete-button";
+            deleteButton.type = "button";
+            deleteButton.textContent = "Delete record";
+            deleteButton.setAttribute("aria-label", `Delete screening record ${entry.sample || entry.id}`);
+            deleteButton.addEventListener("click", () => deleteHistoryEntry(entry.id, deleteButton));
+            card.appendChild(deleteButton);
+            list.appendChild(card);
+          });
+          container.appendChild(list);
+        } catch (error) {
+          container.replaceChildren();
+          const message = document.createElement("p");
+          message.className = "history-empty";
+          message.textContent = error.message || "Could not load screening history.";
+          container.appendChild(message);
+        }
+      }
+
+      document.getElementById("clearScreeningHistory").addEventListener("click", async (event) => {
+        const button = event.currentTarget;
+        if (!window.confirm("Delete all screening history in this User workspace? This cannot be undone.")) return;
+        button.disabled = true;
+        try {
+          const response = await fetch("{{ url_for('clear_screening_history') }}", {
+            method: "DELETE",
+            headers: { Accept: "application/json" },
+          });
+          const data = await response.json();
+          if (!response.ok) throw new Error(data.error || "Could not clear screening history.");
+          await loadScreeningHistory();
+        } catch (error) {
+          button.disabled = false;
+          window.alert(error.message || "Could not clear screening history.");
+        }
+      });
+
+      async function deleteHistoryEntry(id, button) {
+        if (!window.confirm("Delete this screening history record? This cannot be undone.")) return;
+        button.disabled = true;
+        try {
+          const url = "{{ url_for('delete_screening_history', history_id=999999) }}".replace("999999", String(id));
+          const response = await fetch(url, { method: "DELETE", headers: { Accept: "application/json" } });
+          const data = await response.json();
+          if (!response.ok) throw new Error(data.error || "Could not delete the record.");
+          await loadScreeningHistory();
+        } catch (error) {
+          button.disabled = false;
+          window.alert(error.message || "Could not delete the record.");
+        }
+      }
+
+      // Populate the comparison from the backend's current evaluation files.
+      async function loadEvaluationGraphs() {
+        const graphContainer = document.getElementById("evaluationGraphs");
+        try {
+          const response = await fetch("{{ url_for('evaluation_graphs') }}", {
+            headers: { Accept: "application/json" },
+          });
+          const data = await response.json();
+          if (!response.ok)
+            throw new Error(data.error || "Could not load evaluation plots.");
+
+          graphContainer.replaceChildren();
+          if (!data.graphs?.length) {
+            graphContainer.textContent = "No evaluation plots are available yet.";
+            return;
+          }
+
+          data.graphs.forEach((graph) => {
+            const card = document.createElement("article");
+            card.className = "result-chart-card";
+            const heading = document.createElement("h4");
+            heading.textContent = graph.title;
+            const image = document.createElement("img");
+            image.className = "result-chart";
+            image.src = `${graph.url}?v=${encodeURIComponent(graph.updated)}`;
+            image.alt = `${graph.title} evaluation plot generated by the backend`;
+            image.addEventListener("error", () => {
+              const unavailable = document.createElement("p");
+              unavailable.className = "evaluation-note";
+              unavailable.textContent = "This evaluation plot could not be loaded.";
+              image.replaceWith(unavailable);
+            }, { once: true });
+            card.append(heading, image);
+            graphContainer.appendChild(card);
+          });
+        } catch (error) {
+          graphContainer.textContent = error.message || "Could not load evaluation plots.";
+        }
+      }
+
+      loadEvaluationGraphs();
+      loadScreeningHistory();
+
+
+    </script>
+  </body>
+</html>

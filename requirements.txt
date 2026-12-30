@@ -1,0 +1,21 @@
+# Flask web application and production WSGI server
+Flask
+Werkzeug
+gunicorn
+
+# Model inference and image/audio feature extraction
+numpy
+torch
+transformers
+Pillow
+librosa
+
+# Research models, metrics, and plots
+scikit-learn
+pandas
+matplotlib
+seaborn
+joblib
+
+# Notebook environment for experiments
+jupyter

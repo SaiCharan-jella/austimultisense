@@ -1,0 +1,13 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+
+# Local account database and backup
+users.db
+.users_backup_corrupted.db
+
+# Dataset is not required for web inference
+Dataset/
