@@ -130,7 +130,7 @@ export SECRET_KEY="$(python -c 'import secrets; print(secrets.token_hex(32))')"
 python app.py
 ```
 
-Visit <http://127.0.0.1:5000>. The app initializes the SQLite tables at startup. `app.py` currently starts Flask with debug mode enabled when run directly; use a production WSGI server and disable debug mode for deployment.
+Visit <https://austisense.onrender.com/>. The app initializes the SQLite tables at startup. `app.py` currently starts Flask with debug mode enabled when run directly; use a production WSGI server and disable debug mode for deployment.
 
 Public registration creates a regular user account. Create a researcher account through the private command-line prompt:
 
